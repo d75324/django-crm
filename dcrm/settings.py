@@ -70,7 +70,7 @@ WSGI_APPLICATION = 'dcrm.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': BASE_DIR / 'dcrm.sqlite3',
     }
 }
 
@@ -116,7 +116,8 @@ EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int) # Usamos cast=int para 
 EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool) # Usamos cast=bool
 
 # Credenciales sensibles
-EMAIL_HOST_USER = config('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
+#EMAIL_HOST_USER = config('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 
 LOGIN_URL = '/'
