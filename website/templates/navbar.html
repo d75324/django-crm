@@ -24,11 +24,10 @@
 
         {% if user.is_authenticated %}
           <li class="nav-item">
-            <div>
-              <div class="user-info-container">
-                <span class="nav-link p-0">Welcome, {{ user.username }} || </span>
-                <a class="nav-link p-0" href="{% url 'logout' %}">Logout</a>
-              </div>
+            <div class="user-info-container">
+              <span class="nav-link p-0">{{ user.username }} || </span>
+              <a class="nav-link p-0" href="{% url 'add_record' %}">ADD Record</a>
+              <a class="nav-link p-0" href="{% url 'logout' %}">Logout</a>
             </div>
           </li>
         {% else %}

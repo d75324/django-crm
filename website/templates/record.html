@@ -1,9 +1,52 @@
 {% extends 'base.html' %}
-
 {% block content %}
+
 <br>
 <h3>Customer Record Page</h3>
 
-{{ customer_record }}
+<div class="card">
+  <div class="card-header">
+    <strong>{{customer_record.first_name}} {{customer_record.last_name}}</strong>
+  </div>
+  <div class="card-body">
+    <p class="card-text">
+    <strong>Email: </strong>
+        {{customer_record.email}}
+        <br/>
 
+    <strong>Teléfono: </strong>
+        {{customer_record.phone}}
+        <br/>
+    
+    <strong>Dirección: </strong>
+        {{customer_record.address}}
+        <br/>
+    
+    <strong>Ciudad: </strong>
+        {{customer_record.city}}
+        <br/>
+    
+    <strong>Provincia: </strong>
+        {{customer_record.state}}
+        <br/>
+    
+    <strong>Código Postal: </strong>
+        {{customer_record.zipcode}}
+        <br/>
+    
+    <strong>Creado en: </strong>
+        {{customer_record.created_at}}
+        <br/>
+    
+    <strong>ID: </strong>
+        {{customer_record.id}}
+        <br/>
+    </p>
+    <hr>
+    <p class="card-text">Indicar si alguno de los datos es incorrecto.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Home</a>
+    <a href="{% url 'delete_record' customer_record.id %}" class="btn btn-danger">Delete</a>
+    <a href="{% url 'update_record' customer_record.id %}" class="btn btn-warning">Update Record</a>
+  </div>
+</div>
 {% endblock %}

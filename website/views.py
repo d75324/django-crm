@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
-from .forms import SignUpForm
+from .forms import SignUpForm, AddRecordForm
 from .models import Record
 
 
@@ -54,5 +54,47 @@ def customer_record(request, pk):
         customer_record = Record.objects.get(id=pk)
         return render(request, 'record.html', {'customer_record':customer_record})
     else:
-        messages.success(request, "You Must to Logged In to View That Page")
+        messages.success(request, "Debe ingresar para acceder a esta página")
         return redirect ('home')
+
+def delete_record(request, pk):
+    if request.user.is_authenticated:
+        delete_it = Record.objects.get(id=pk)
+        delete_it.delete()
+        messages.success(request, "El registro ha sido eliminado completamente")
+        return redirect ('home')
+    else:
+        messages.success(request, "Debe ingresar para acceder a esta página")
+        return redirect ('home')        
+
+def add_record(request):
+    # es obligatorio que se tiene que llamar form?
+    recorcholis = AddRecordForm(request.POST or None)
+    if request.user.is_authenticated:
+        if request.method == "POST":
+            if recorcholis.is_valid():
+                add_record = recorcholis.save()
+                return redirect('home')
+        return render(request, 'add_record.html', {'form': recorcholis})
+    else:
+        messages.success(request, "Debe ingresar para acceder a esta página")
+        return redirect ('home')
+
+def update_record(request, pk):
+    if request.user.is_authenticated:
+        current_record = Record.objects.get(id=pk)
+        recorcholis = AddRecordForm(request.POST or None, instance = current_record)
+        if recorcholis.is_valid():
+            recorcholis.save()
+            messages.success(request, "El registro se ha actualizado!")
+            return redirect ('home')
+        return render(request, 'update_record.html', {'form': recorcholis})
+    else:
+        messages.success(request, "Debe ingresar para acceder a esta página")
+        return redirect ('home')
+    
+
+
+            
+
+

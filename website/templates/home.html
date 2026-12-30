@@ -24,7 +24,7 @@
               {% if records %}
               {% for record_for in records %}
             <tr> 
-              <td>{{ record_for.last_name }}, {{ record_for.first_name }}</td>
+              <td><a href="{% url 'record' record_for.id %}">{{ record_for.last_name }}, {{ record_for.first_name }}</a></td>
               <td>{{ record_for.email }}</td>
               <td>{{ record_for.phone }}</td>
               <td>{{ record_for.address }}</td>
